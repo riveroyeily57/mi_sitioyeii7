@@ -1,0 +1,645 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <title>yeibossbeauty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="src/index.css"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-top-bar">
+      <a href="#hero" class="nav-logo">yeiboss<em>beauty</em></a>
+      <div class="nav-actions">
+        <button class="nav-icon-btn" id="cart-open-btn" aria-label="Carrito">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+          <span class="cart-count" id="cart-count" style="display:none">0</span>
+        </button>
+        <button class="hamburger" id="hamburger-btn" aria-label="Menú">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE NAV -->
+  <div class="mobile-nav" id="mobile-nav">
+    <button class="mobile-close" id="mobile-close-btn">✕</button>
+    <ul class="mobile-nav-list">
+      <li><a href="#products" data-filter="Todos">Novedades</a></li>
+      <li><a href="#products" data-filter="Conjuntos">Conjuntos</a></li>
+      <li><a href="#products" data-filter="Outerwear">Hoodies</a></li>
+      <li><a href="#products" data-filter="Tops">Tops</a></li>
+      <li><a href="#products" data-filter="Faldas">Faldas</a></li>
+      <li><a href="#products" data-filter="Bottoms">Bottoms</a></li>
+      <li><a href="#products" data-filter="Vestidos">Vestidos</a></li>
+    </ul>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Colección Otoño — Invierno 2026</div>
+      <h1 class="hero-title">El Arte del<br/><em>Dark</em><br/>Streetwear</h1>
+      <p class="hero-desc">Piezas diseñadas para quienes se niegan a lo ordinario. Estética gótica urbana combinada con una calidad excepcional.</p>
+      <div class="hero-cta">
+        <a href="#products" class="btn-lv-primary nav-filter-link" data-filter="Todos">Explorar Colección</a>
+        <a href="#products" class="btn-lv-ghost nav-filter-link" data-filter="Conjuntos">Ver Conjuntos →</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num" id="stat-pieces">0</div><div class="stat-label">Piezas</div></div>
+        <div><div class="stat-num" id="stat-categories">0</div><div class="stat-label">Categorías</div></div>
+        <div><div class="stat-num" id="stat-stars">4.9</div><div class="stat-label">Estrellas</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="./imagenes/conjunto.png" alt="Colección Dark" />
+      <div class="hero-right-overlay"></div>
+      <div class="hero-product-card">
+        <div class="hero-card-label">Pieza Estrella</div>
+        <div class="hero-card-name">Denim Corset Dress</div>
+        <div class="hero-card-price">$1,150</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="monogram-strip">
+    <div class="monogram-ticker">
+      <div class="monogram-item">yeibossbeauty <span class="monogram-sep">◆</span> Dark Couture <span class="monogram-sep">◆</span> Moda Gótica <span class="monogram-sep">◆</span> Colección 2025</div>
+      <div class="monogram-item">yeibossbeauty <span class="monogram-sep">◆</span> Dark Couture <span class="monogram-sep">◆</span> Moda Gótica <span class="monogram-sep">◆</span> Colección 2025</div>
+      <div class="monogram-item">yeibossbeauty <span class="monogram-sep">◆</span> Dark Couture <span class="monogram-sep">◆</span> Moda Gótica <span class="monogram-sep">◆</span> Colección 2025</div>
+      <div class="monogram-item">yeibossbeauty <span class="monogram-sep">◆</span> Dark Couture <span class="monogram-sep">◆</span> Moda Gótica <span class="monogram-sep">◆</span> Colección 2025</div>
+      <div class="monogram-item">yeibossbeauty <span class="monogram-sep">◆</span> Dark Couture <span class="monogram-sep">◆</span> Moda Gótica <span class="monogram-sep">◆</span> Colección 2025</div>
+      <div class="monogram-item">yeibossbeauty <span class="monogram-sep">◆</span> Dark Couture <span class="monogram-sep">◆</span> Moda Gótica <span class="monogram-sep">◆</span> Colección 2025</div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <section id="products" class="products-section">
+    <div class="products-header fade-up">
+      <div>
+        <div class="section-eyebrow">Colección</div>
+        <h2 class="section-title">Piezas <em>Exclusivas</em></h2>
+      </div>
+      <span id="product-count" style="font-size:0.75rem;color:var(--text3);font-style:italic">28 piezas</span>
+    </div>
+
+    <div class="filter-bar fade-up">
+      <button class="filter-tab active" data-filter="Todos">Todos</button>
+      <button class="filter-tab" data-filter="Conjuntos">Conjuntos</button>
+      <button class="filter-tab" data-filter="Outerwear">Outerwear</button>
+      <button class="filter-tab" data-filter="Tops">Tops</button>
+      <button class="filter-tab" data-filter="Faldas">Faldas</button>
+      <button class="filter-tab" data-filter="Bottoms">Bottoms</button>
+      <button class="filter-tab" data-filter="Vestidos">Vestidos</button>
+    </div>
+
+    <div class="products-grid">
+
+      <!-- CONJUNTOS -->
+      <div class="product-card fade-up" data-category="Conjuntos">
+        <div class="product-img-wrap">
+          <img src="/attached_assets/conjunto_7_1778773594307.jpg" alt="Gothic Star Set" loading="lazy" />
+          <span class="product-badge" style="background:#1B0A00">NUEVO</span>
+          <div class="product-actions">
+            <button class="btn-add" data-product='{"id":21,"name":"Gothic Star Set","sub":"Top + Jeans + Correa","price":1890,"sizes":["XS","S","M","L","XL"]}'>Agregar al carrito</button>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+        <div class="product-name">Gothic Star Set</div>
+        <div class="product-sub">Top + Jeans + Correa</div>
+        <div class="product-price-row"><span class="product-price">$3,890</span></div>
+      </div>
+
+      <div class="product-card fade-up" data-category="Conjuntos">
+        <div class="product-img-wrap">
+          <img src="/attached_assets/conjunto-8.png" alt="Dark Cross Set" loading="lazy" />
+          <span class="product-badge" style="background:#6B1B00">LIMITADO</span>
+          <div class="product-actions">
+            <button class="btn-add" data-product='{"id":22,"name":"Dark Cross Set","sub":"Top + Jeans + Collar","price":1950,"size":"S"}'>Agregar al carrito</button>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+        <div class="product-name">Dark Cross Set</div>
+        <div class="product-sub">Top + Jeans + Collar</div>
+        <div class="product-price-row"><span class="product-price">$3,950</span></div>
+      </div>
+
+      <div class="product-card fade-up" data-category="Conjuntos">
+        <div class="product-img-wrap">
+          <img src="/attached_assets/conjunto-9.png" alt="Pink Tribal Set" loading="lazy" />
+          <span class="product-badge" style="background:#1B0A00">TENDENCIA</span>
+          <div class="product-actions">
+            <button class="btn-add" data-product='{"id":23,"name":"Pink Tribal Set","sub":"Top + Jeans + Tenis","price":2100,"size":"S"}'>Agregar al carrito</button>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+        <div class="product-name">Pink Tribal Set</div>
+        <div class="product-sub">Top + Jeans + Tenis</div>
+        <div class="product-price-row"><span class="product-price">$3,100</span></div>
+      </div>
+
+      <div class="product-card fade-up" data-category="Conjuntos">
+        <div class="product-img-wrap">
+          <img src="/attached_assets/conjunto-6.png" alt="Leopard Cargo Set" loading="lazy" />
+          <span class="product-badge" style="background:#A68B4E">OFERTA</span>
+          <div class="product-actions">
+            <button class="btn-add" data-product='{"id":24,"name":"Leopard Cargo Set","sub":"Halter + Jeans + Collar","price":1750,"size":"S"}'>Agregar al carrito</button>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+        <div class="product-name">Leopard Cargo Set</div>
+        <div class="product-sub">Halter + Jeans + Collar</div>
+        <div class="product-price-row">
+          <span class="product-price-old">$2,100</span>
+          <span class="product-price">$3,750</span>
+        </div>
+      </div>
+
+      <div class="product-card fade-up" data-category="Conjuntos">
+        <div class="product-img-wrap">
+          <img src="/attached_assets/conjunto-3.jpg" alt="Snow Queen Set" loading="lazy" />
+          <span class="product-badge" style="background:#1B0A00">NUEVO</span>
+          <div class="product-actions">
+            <button class="btn-add" data-product='{"id":25,"name":"Snow Queen Set","sub":"Top + Mini + Botas","price":2350,"size":"S"}'>Agregar al carrito</button>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+        <div class="product-name">Snow Queen Set</div>
+        <div class="product-sub">Top + Mini + Botas</div>
+        <div class="product-price-row"><span class="product-price">$3,350</span></div>
+      </div>
+
+      <div class="product-card fade-up" data-category="Conjuntos">
+        <div class="product-img-wrap">
+          <img src="/attached_assets/conjunto-2.jpg" alt="Wild Fur Set" loading="lazy" />
+          <span class="product-badge" style="background:#6B1B00">LIMITADO</span>
+          <div class="product-actions">
+            <button class="btn-add" data-product='{"id":26,"name":"Wild Fur Set","sub":"Top + Mini + Botas","price":2200,"size":"S"}'>Agregar al carrito</button>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+        <div class="product-name">Wild Fur Set</div>
+        <div class="product-sub">Top + Mini + Botas</div>
+        <div class="product-price-row"><span class="product-price">$3,200</span></div>
+      </div>
+
+      <div class="product-card fade-up" data-category="Conjuntos">
+        <div class="product-img-wrap">
+          <img src="/attached_assets/conjunto-5.jpg" alt="Soft Girl Set" loading="lazy" />
+          <div class="product-actions">
+            <button class="btn-add" data-product='{"id":27,"name":"Soft Girl Set","sub":"Cardigan + Top + Jeans","price":1680,"size":"S"}'>Agregar al carrito</button>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+        <div class="product-name">Soft Girl Set</div>
+        <div class="product-sub">Cardigan + Top + Jeans</div>
+        <div class="product-price-row"><span class="product-price">$3,680</span></div>
+      </div>
+
+      <div class="product-card fade-up" data-category="Conjuntos">
+        <div class="product-img-wrap">
+          <img src="/attached_assets/conjunto-11.png" alt="Dark Academia Set" loading="lazy" />
+          <span classi="product-badge" style="background:#1B0A00">NUEVO</span>
+          <div class="product-actions">
+            <button class="btn-add" data-product='{"id":28,"name":"Dark Academia Set","sub":"Sweater + Falda + Botas","price":1980,"size":"S"}'>Agregar al carrito</button>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+        <div class="product-name">Dark Academia Set</div>
+        <div class="product-sub">Sweater + Falda + Botas</div>
+        <div class="product-price-row"><span class="product-price">$3,980</span></div>
+      </div>
+
+      <!-- OUTERWEAR -->
+      <div class="product-card fade-up" data-category="Outerwear">
+        <div class="product-img-wrap">
+          <img src="/attached_assets/snoopy-hoodie.jpg" alt="Snoopy Zip-Up" loading="lazy" />
+          <span class="product-badge" style="background:#1B0A00">NUEVO</span>
+          <div class="product-actions">
+            <button class="btn-add" data-product='{"id":1,"name":"Snoopy Zip-Up","sub":"Hoodie Azul","price":890,"size":"M"}'>Agregar al carrito</button>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+        <div class="product-name">Snoopy Zip-Up</div>
+        <div class="product-sub">Hoodie Azul</div>
+        <div class="product-price-row"><span class="product-price">$890</span></div>
+      </div>
+
+      <div class="product-card fade-up" data-category="Outerwear">
+        <div class="product-img-wrap">
+          <img src="/attached_assets/oneface-hoodie.jpg" alt="OneEface Oversized" loading="lazy" />
+          <span class="product-badge" style="background:#1B0A00">TENDENCIA</span>
+          <div class="product-actions">
+            <button class="btn-add" data-product='{"id":2,"name":"OneEface Oversized","sub":"Hoodie Borgoña","price":1150,"size":"M"}'>Agregar al carrito</button>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+        <div class="product-name">OneEface Oversized</div>
+        <div class="product-sub">Hoodie Borgoña</div>
+        <div class="product-price-row"><span class="product-price">$1,150</span></div>
+      </div>
+
+      <div class="product-card fade-up" data-category="Outerwear">
+        <div class="product-img-wrap">
+          <img src="/attached_assets/star-hoodie.jpg" alt="Wisdom Star" loading="lazy" />
+          <span class="product-badge" style="background:#A68B4E">OFERTA</span>
+          <div class="product-actions">
+            <button class="btn-add" data-product='{"id":3,"name":"Wisdom Star","sub":"Hoodie Blanco","price":950,"size":"M"}'>Agregar al carrito</button>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+        <div class="product-name">Wisdom Star</div>
+        <div class="product-sub">Hoodie Blanco</div>
+        <div class="product-price-row">
+          <span class="product-price-old">$1,200</span>
+          <span class="product-price">$950</span>
+        </div>
+      </div>
+
+      <!-- TOPS -->
+      <div class="product-card fade-up" data-category="Tops">
+        <div class="product-img-wrap">
+          <img src="/attached_assets/crop-top-59.jpg" alt="Number 59" loading="lazy" />
+          <span class="product-badge" style="background:#1B0A00">NUEVO</span>
+          <div class="product-actions">
+            <button class="btn-add" data-product='{"id":4,"name":"Number 59","sub":"Crop Tube Top","price":450,"size":"S"}'>Agregar al carrito</button>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+        <div class="product-name">Number 59</div>
+        <div class="product-sub">Crop Tube Top</div>
+        <div class="product-price-row"><span class="product-price">$450</span></div>
+      </div>
+
+      <div class="product-card fade-up" data-category="Tops">
+        <div class="product-img-wrap">
+          <img src="/attached_assets/gothic-top.png" alt="Gothic Twist" loading="lazy" />
+          <span class="product-badge" style="background:#6B1B00">LIMITADO</span>
+          <div class="product-actions">
+            <button class="btn-add" data-product='{"id":5,"name":"Gothic Twist","sub":"Top Asimétrico","price":680,"size":"S"}'>Agregar al carrito</button>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+        <div class="product-name">Gothic Twist</div>
+        <div class="product-sub">Top Asimétrico</div>
+        <div class="product-price-row"><span class="product-price">$680</span></div>
+      </div>
+
+      <div class="product-card fade-up" data-category="Tops">
+        <div class="product-img-wrap">
+          <img src="/attached_assets/cross-tube.jpg" alt="Cross Rhinestone" loading="lazy" />
+          <div class="product-actions">
+            <button class="btn-add" data-product='{"id":6,"name":"Cross Rhinestone","sub":"Bandeau Borgoña","price":550,"size":"S"}'>Agregar al carrito</button>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+        <div class="product-name">Cross Rhinestone</div>
+        <div class="product-sub">Bandeau Borgoña</div>
+        <div class="product-price-row"><span class="product-price">$550</span></div>
+      </div>
+
+      <div class="product-card fade-up" data-category="Tops">
+        <div class="product-img-wrap">
+          <img src="/attached_assets/halter-top.png" alt="Dark Halter" loading="lazy" />
+          <span class="product-badge" style="background:#A68B4E">OFERTA</span>
+          <div class="product-actions">
+            <button class="btn-add" data-product='{"id":7,"name":"Dark Halter","sub":"Top Vino","price":620,"size":"S"}'>Agregar al carrito</button>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+        <div class="product-name">Dark Halter</div>
+        <div class="product-sub">Top Vino</div>
+        <div class="product-price-row">
+          <span class="product-price-old">$780</span>
+          <span class="product-price">$620</span>
+        </div>
+      </div>
+
+      <div class="product-card fade-up" data-category="Tops">
+        <div class="product-img-wrap">
+          <img src="/attached_assets/spider-halter.jpg" alt="Spider Halter" loading="lazy" />
+          <span class="product-badge" style="background:#1B0A00">NUEVO</span>
+          <div class="product-actions">
+            <button class="btn-add" data-product='{"id":8,"name":"Spider Halter","sub":"Top 2-Pack","price":720,"size":"S"}'>Agregar al carrito</button>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+        <div class="product-name">Spider Halter</div>
+        <div class="product-sub">Top 2-Pack</div>
+        <div class="product-price-row"><span class="product-price">$720</span></div>
+      </div>
+
+      <div class="product-card fade-up" data-category="Tops">
+        <div class="product-img-wrap">
+          <img src="/attached_assets/football-jersey.jpg" alt="Football Crop" loading="lazy" />
+          <div class="product-actions">
+            <button class="btn-add" data-product='{"id":9,"name":"Football Crop","sub":"Jersey #63","price":580,"size":"M"}'>Agregar al carrito</button>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+        <div class="product-name">Football Crop</div>
+        <div class="product-sub">Jersey #63</div>
+        <div class="product-price-row"><span class="product-price">$580</span></div>
+      </div>
+
+      <div class="product-card fade-up" data-category="Tops">
+        <div class="product-img-wrap">
+          <img src="/attached_assets/lace-bandeau.jpg" alt="Lace Cross" loading="lazy" />
+          <span class="product-badge" style="background:#6B1B00">LIMITADO</span>
+          <div class="product-actions">
+            <button class="btn-add" data-product='{"id":10,"name":"Lace Cross","sub":"Bandeau Gótico","price":490,"size":"S"}'>Agregar al carrito</button>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+        <div class="product-name">Lace Cross</div>
+        <div class="product-sub">Bandeau Gótico</div>
+        <div class="product-price-row"><span class="product-price">$490</span></div>
+      </div>
+
+      <!-- BOTTOMS -->
+      <div class="product-card fade-up" data-category="Bottoms">
+        <div class="product-img-wrap">
+          <img src="/attached_assets/spider-shorts.jpg" alt="Spider Web Denim" loading="lazy" />
+          <span class="product-badge" style="background:#A68B4E">OFERTA</span>
+          <div class="product-actions">
+            <button class="btn-add" data-product='{"id":11,"name":"Spider Web Denim","sub":"Shorts Grafiti","price":890,"size":"M"}'>Agregar al carrito</button>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+        <div class="product-name">Spider Web Denim</div>
+        <div class="product-sub">Shorts Grafiti</div>
+        <div class="product-price-row">
+          <span class="product-price-old">$1,100</span>
+          <span class="product-price">$890</span>
+        </div>
+      </div>
+
+      <div class="product-card fade-up" data-category="Bottoms">
+        <div class="product-img-wrap">
+          <img src="/attached_assets/tribal-jeans.jpg" alt="Tribal Pink" loading="lazy" />
+          <span class="product-badge" style="background:#1B0A00">NUEVO</span>
+          <div class="product-actions">
+            <button class="btn-add" data-product='{"id":12,"name":"Tribal Pink","sub":"Jeans Baggy","price":1050,"size":"28"}'>Agregar al carrito</button>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+        <div class="product-name">Tribal Pink</div>
+        <div class="product-sub">Jeans Baggy</div>
+        <div class="product-price-row"><span class="product-price">$1,050</span></div>
+      </div>
+
+      <div class="product-card fade-up" data-category="Bottoms">
+        <div class="product-img-wrap">
+          <img src="/attached_assets/distressed-jeans.jpg" alt="Ripped Fringe" loading="lazy" />
+          <span class="product-badge" style="background:#A68B4E">OFERTA</span>
+          <div class="product-actions">
+            <button class="btn-add" data-product='{"id":13,"name":"Ripped Fringe","sub":"Jeans Oversize","price":980,"size":"28"}'>Agregar al carrito</button>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+        <div class="product-name">Ripped Fringe</div>
+        <div class="product-sub">Jeans Oversize</div>
+        <div class="product-price-row">
+          <span class="product-price-old">$1,200</span>
+          <span class="product-price">$980</span>
+        </div>
+      </div>
+
+      <div class="product-card fade-up" data-category="Bottoms">
+        <div class="product-img-wrap">
+          <img src="/attached_assets/hello-kitty-jeans.jpg" alt="Hello Kitty" loading="lazy" />
+          <span class="product-badge" style="background:#6B1B00">LIMITADO</span>
+          <div class="product-actions">
+            <button class="btn-add" data-product='{"id":14,"name":"Hello Kitty","sub":"Jeans Graffiti","price":1100,"size":"28"}'>Agregar al carrito</button>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+        <div class="product-name">Hello Kitty</div>
+        <div class="product-sub">Jeans Graffiti</div>
+        <div class="product-price-row"><span class="product-price">$1,100</span></div>
+      </div>
+
+      <div class="product-card fade-up" data-category="Bottoms">
+        <div class="product-img-wrap">
+          <img src="/attached_assets/flare-jeans.jpg" alt="Dark Flare" loading="lazy" />
+          <div class="product-actions">
+            <button class="btn-add" data-product='{"id":15,"name":"Dark Flare","sub":"Jeans Acampanados","price":870,"size":"28"}'>Agregar al carrito</button>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+        <div class="product-name">Dark Flare</div>
+        <div class="product-sub">Jeans Acampanados</div>
+        <div class="product-price-row"><span class="product-price">$870</span></div>
+      </div>
+
+      <!-- VESTIDOS -->
+      <div class="product-card fade-up" data-category="Vestidos">
+        <div class="product-img-wrap">
+          <img src="/attached_assets/ruffle-black-dress.png" alt="Gothic Ruffle" loading="lazy" />
+          <span class="product-badge" style="background:#1B0A00">NUEVO</span>
+          <div class="product-actions">
+            <button class="btn-add" data-product='{"id":16,"name":"Gothic Ruffle","sub":"Mini Vestido Negro","price":780,"size":"S"}'>Agregar al carrito</button>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+        <div class="product-name">Gothic Ruffle</div>
+        <div class="product-sub">Mini Vestido Negro</div>
+        <div class="product-price-row"><span class="product-price">$780</span></div>
+      </div>
+
+      <div class="product-card fade-up" data-category="Vestidos">
+        <div class="product-img-wrap">
+          <img src="/attached_assets/denim-ruffle-dress.jpg" alt="Denim Tiered" loading="lazy" />
+          <span class="product-badge" style="background:#1B0A00">TENDENCIA</span>
+          <div class="product-actions">
+            <button class="btn-add" data-product='{"id":17,"name":"Denim Tiered","sub":"Mini Vestido con Lazos","price":920,"size":"S"}'>Agregar al carrito</button>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+        <div class="product-name">Denim Tiered</div>
+        <div class="product-sub">Mini Vestido con Lazos</div>
+        <div class="product-price-row"><span class="product-price">$920</span></div>
+      </div>
+
+      <div class="product-card fade-up" data-category="Vestidos">
+        <div class="product-img-wrap">
+          <img src="/attached_assets/ribbed-dress.jpg" alt="Ribbed Duo" loading="lazy" />
+          <span class="product-badge" style="background:#A68B4E">OFERTA</span>
+          <div class="product-actions">
+            <button class="btn-add" data-product='{"id":18,"name":"Ribbed Duo","sub":"Vestido Midi Set","price":850,"size":"S"}'>Agregar al carrito</button>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+        <div class="product-name">Ribbed Duo</div>
+        <div class="product-sub">Vestido Midi Set</div>
+        <div class="product-price-row">
+          <span class="product-price-old">$1,050</span>
+          <span class="product-price">$850</span>
+        </div>
+      </div>
+
+      <div class="product-card fade-up" data-category="Vestidos">
+        <div class="product-img-wrap">
+          <img src="/attached_assets/navy-halter-dress.png" alt="Navy Halter" loading="lazy" />
+          <div class="product-actions">
+            <button class="btn-add" data-product='{"id":19,"name":"Navy Halter","sub":"Mini Vestido Plisado","price":750,"size":"S"}'>Agregar al carrito</button>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+        <div class="product-name">Navy Halter</div>
+        <div class="product-sub">Mini Vestido Plisado</div>
+        <div class="product-price-row"><span class="product-price">$750</span></div>
+      </div>
+
+      <div class="product-card fade-up" data-category="Vestidos">
+        <div class="product-img-wrap">
+          <img src="/attached_assets/denim-corset-dress.jpg" alt="Denim Corset" loading="lazy" />
+          <span class="product-badge" style="background:#6B1B00">LIMITADO</span>
+          <div class="product-actions">
+            <button class="btn-add" data-product='{"id":20,"name":"Denim Corset","sub":"Mini Vestido Cinturón","price":1150,"size":"S"}'>Agregar al carrito</button>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+        <div class="product-name">Denim Corset</div>
+        <div class="product-sub">Mini Vestido Cinturón</div>
+        <div class="product-price-row"><span class="product-price">$1,150</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDITORIAL -->
+  <div class="editorial-section">
+    <div class="editorial-visual">
+      <img src="./imagenes/conjunto1.jpg" alt="Editorial" />
+      <div class="editorial-visual-overlay"></div>
+    </div>
+    <div class="editorial-content">
+      <div class="editorial-label">Oferta Exclusiva</div>
+      <h2 class="editorial-title">Hasta <em>40%</em><br/>de Descuento</h2>
+      <p class="editorial-text">Nuestra selección de fin de colección. Piezas excepcionales a precio reducido, disponibles en cantidad limitada.</p>
+      <a href="#products" class="btn-lv-gold nav-filter-link" data-filter="Todos">Ver Ofertas</a>
+    </div>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter-section">
+    <div class="newsletter-inner fade-up">
+      <span class="nl-monogram">✦</span>
+      <h2 class="nl-title">Únete a yeibossbeauty</h2>
+      <p class="nl-sub">Suscríbete para recibir en primicia nuestras nuevas colecciones, invitaciones exclusivas y ofertas reservadas para miembros.</p>
+      <form class="nl-form" id="newsletter-form">
+        <input type="email" placeholder="Tu correo electrónico" id="newsletter-email" required />
+        <button type="submit">Suscribirme</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="nav-logo" style="display:block;margin-bottom:1.5rem;color:var(--cream)">yeiboss<em>beauty</em></span>
+        <p>Tienda de moda alternativa. Dark streetwear con acabados de excepción.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/yeii_.0w" target="_blank" rel="noopener" class="footer-social">IG</a>
+          <a href="https://wa.me/18094041482" target="_blank" rel="noopener" class="footer-social">WA</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Tienda</h4>
+        <ul class="footer-links">
+          <li><a href="#products" class="nav-filter-link" data-filter="Todos">Novedades</a></li>
+          <li><a href="#products" class="nav-filter-link" data-filter="Conjuntos">Conjuntos</a></li>
+          <li><a href="#products" class="nav-filter-link" data-filter="Outerwear">Hoodies</a></li>
+          <li><a href="#products" class="nav-filter-link" data-filter="Tops">Tops</a></li>
+          <li><a href="#products" class="nav-filter-link" data-filter="Faldas">Faldas</a></li>
+          <li><a href="#products" class="nav-filter-link" data-filter="Bottoms">Bottoms</a></li>
+          <li><a href="#products" class="nav-filter-link" data-filter="Vestidos">Vestidos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul class="footer-links">
+          <li><a href="https://www.instagram.com/yeii_.0w" target="_blank" rel="noopener">@yeii_.0w</a></li>
+          <li><a href="https://wa.me/18094041482" target="_blank" rel="noopener">809 404 1482</a></li>
+        </ul>
+      </div>
+    </div>
+    <div></div>
+    <hr class="footer-divider" />
+    <div class="footer-bottom">
+      <p>© 2026 yeibossbeauty. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- PRODUCT MODAL -->
+  <div class="product-modal-overlay" id="product-modal-overlay"></div>
+  <div class="product-modal" id="product-modal">
+    <button class="product-modal-close" id="product-modal-close" type="button">✕</button>
+    <div class="product-modal-grid">
+      <div class="product-modal-image">
+        <img class="modal-img" src="" alt="" />
+      </div>
+      <div class="product-modal-content">
+        <div class="modal-tag">Ver producto</div>
+        <h3 class="modal-title"></h3>
+        <p class="modal-sub"></p>
+        <div class="modal-price"></div>
+        <div class="modal-sizes-label">Tallas disponibles</div>
+        <div class="product-sizes"></div>
+        <button class="btn-add btn-modal-add" type="button">Agregar al carrito</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h3>Tu Carrito</h3>
+      <button class="cart-close" id="cart-close-btn">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <div class="cart-empty">
+        <div class="cart-empty-icon">yeibossbeauty</div>
+        <p>Tu carrito está vacío.</p>
+      </div>
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none">
+      <div class="cart-total-row">
+        <span class="cart-total-label">Subtotal</span>
+        <span class="cart-total-price" id="cart-total">$0</span>
+      </div>
+      <a class="btn-checkout btn-whatsapp-cart" id="btn-whatsapp-cart" href="https://wa.me/18094041482" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Pedir por WhatsApp
+      </a>
+      <button class="btn-continue" id="cart-continue-btn">Seguir Comprando</button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">
+    <div class="toast-icon">✓</div>
+    <div>
+      <div class="toast-text" id="toast-text"></div>
+      <div class="toast-sub">Agregado al carrito</div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
+
